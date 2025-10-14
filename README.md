@@ -1,24 +1,35 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## General Notes
 
-Things you may want to cover:
+This application's purpose is to demonstrate competency with Ruby and Rails.
 
-* Ruby version
+The goal is an app that:
+* accpets an address
+* retrieves forecast data for the given address
+  - required: current temperature
+  - bonus: forecast high, low, extended
+* display forecast data
+* cache forecast details for 30 minutes by ZIP code
+* display cache hit status
 
-* System dependencies
+## To run locally
+1. Check out this code
+1. Install the Ruby version in .ruby-version
+1. `bundle install`
+1. Ensure you have a working PostgreSQL running
+1. Create a database role named `weather` and grant it SUPERUSER
+1. `cp env.sample .env.local` and edit as required
+1. `. .env.local`
+1. `rails db:migrate`
+1. `rails s`
+1. Open a browser to `localhost:3000`
 
-* Configuration
+## To use
+Enter a ZIP code in the Location field and click Find.
 
-* Database creation
+The weather for that location should be displayed, along with an indicator showing whether the information was found in the application's cache.
 
-* Database initialization
+Repeat as desired.
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Running tests
