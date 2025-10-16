@@ -13,9 +13,6 @@ class WeatherService
     uri = URI(forecast_url)
     response = Net::HTTP.get_response(uri)
     data = JSON.parse(response.body)
-    # Rails.logger.info "Weather data: #{data.inspect}"
-
-    # Rails.logger.info "Current observation: #{current.inspect}"
 
     {
       "city": city,
@@ -25,6 +22,10 @@ class WeatherService
       "current": current,
       "periods": data.dig("properties", "periods")
     }
+
+  rescue StandardError => e
+    Rails.logger.error "Error fetching forecast: #{e.message}"
+    {}
   end
 
   # Fetches information about a specific geographic point from the weather API

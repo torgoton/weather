@@ -1,4 +1,6 @@
 class ZipCode < ApplicationRecord
+  WEATHER_CACHE_DURATION = 30.minutes
+
   validates_presence_of :zip_code
   validates_format_of :zip_code, with: /\A\d{5}\z/
 
@@ -18,7 +20,7 @@ class ZipCode < ApplicationRecord
   end
 
   def recent_forecast?
-    return true if forecast_data.present? && last_fetched_at && last_fetched_at > 2.minutes.ago
+    return true if forecast_data.present? && last_fetched_at && last_fetched_at > WEATHER_CACHE_DURATION.ago
     false
   end
 end

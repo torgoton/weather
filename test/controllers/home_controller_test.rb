@@ -61,4 +61,16 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_dom ".forecast"
   end
+
+  test "unknown zip in URL shows error" do
+    get home_index_url(location: "99999")
+    assert_response :success
+    assert_dom ".error", "ZIP code 99999 not found in database."
+  end
+
+  test "invalid zip in URL shows error" do
+    get home_index_url(location: "abcde")
+    assert_response :success
+    assert_dom ".error", "Location must be a valid 5-digit ZIP code."
+  end
 end

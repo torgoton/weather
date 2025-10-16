@@ -35,3 +35,6 @@
 
 # Ignore IDE settings
 .vscode/*
+
+# Ignore test coverage
+coverage/*

@@ -9,14 +9,35 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
- .credit {
-   font-size: 0.75rem;
-   position: fixed;
-   bottom: 0.5rem;
-   right: 0.5rem;
-   background: rgba(255, 255, 255, 0.8);
-   padding: 0.25rem 0.5rem;
-   border-radius: 0.25rem;
-   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
- }
- 
+body {
+  margin: 0;
+  padding: 2rem;
+  background-color: #e0e8ef;
+  color: black;
+}
+
+.weather {
+  font-family: Arial, sans-serif;
+  margin: 1rem;
+}
+
+.period {
+  display: grid;
+  grid-template-columns: 1fr 1fr 6fr;
+  border-radius: 0.5rem;
+  padding: 1rem 2rem;
+  margin-bottom: 1rem;
+  background-color: lightskyblue;
+  box-shadow: 0 9px 9px rgba(0, 0, 0, 0.1);
+}
+
+.credit {
+  font-size: 0.75rem;
+  position: fixed;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

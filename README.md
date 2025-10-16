@@ -33,3 +33,7 @@ The weather for that location should be displayed, along with an indicator showi
 Repeat as desired.
 
 ## Running tests
+`rake test` to run unit tests. See test coverage by opening `coverage/index.html`.
+
+## Design
+See the `design/` folder for notes on API integrations.
