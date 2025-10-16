@@ -8,3 +8,15 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ .credit {
+   font-size: 0.75rem;
+   position: fixed;
+   bottom: 0.5rem;
+   right: 0.5rem;
+   background: rgba(255, 255, 255, 0.8);
+   padding: 0.25rem 0.5rem;
+   border-radius: 0.25rem;
+   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+ }
+ 

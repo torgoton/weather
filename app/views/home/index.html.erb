@@ -1,0 +1,47 @@
+<h1>What's it like outside?</h1>
+
+<% if flash[:error] %>
+  <div class="error">
+    <%= flash[:error] %>
+  </div>
+<% end %>
+
+<%= form_with url: home_find_path, method: :post, local: true, data: { turbo: false } do |form| %>
+  <div class="field">
+    <%= form.label :location, "Enter a location (ZIP code):" %>
+    <%= form.text_field :location, required: true %>
+  </div>
+  <div class="actions">
+    <%= form.submit "Find Weather" %>
+  </div>
+<% end %>
+
+<h2>Weather for <%= @weather_data["city"] %>, <%= @weather_data["state"] %></h2>
+<% fetched_at = @forecast_cached ? @zip_code.last_fetched_at : "just now" %>
+<%= "Retrieved #{fetched_at} - #{@forecast_cached ? 'from cache' : 'freshly squeezed'}" %>
+
+<% if @weather_data %>
+  <div id="current">
+    <h3>Current Conditions</h3>
+    <% if @weather_data["current"] %>
+      <p>Temperature: <%= @weather_data.dig("current", "properties", "temperature", "value") * 9.0 / 5.0 + 32 %> °F</p>
+    <% else %>
+      <p>No current observation data available.</p>
+    <% end %>
+  </div>
+  <div class="forecast">
+    <h3>Forecast</h3>
+    <% @weather_data["periods"].each do |period| %>
+      <div class="period">
+        <h4><%= period["name"] %></h4>
+        <p><%= period["detailedForecast"] %></p>
+        <p>Temperature: <%= period["temperature"] %> °<%= period["temperatureUnit"] %></p>
+        <img src="<%= period["icon"] %>" alt="<%= period["shortForecast"] %> icon">
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<div class="credit">
+  <a target="_blank" href="https://icons8.com/icon/YPTOhlU4qO2D/sun">Sun</a> icon by <a target="_blank" href="https://icons8.com">Icons8</a>
+</div>
